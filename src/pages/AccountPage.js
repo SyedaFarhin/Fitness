@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { User, ShoppingBag, Calendar, Award, Settings, LogOut, Package, Heart, CreditCard, MapPin, Mail, Phone } from 'lucide-react';
+import { User, ShoppingBag, Calendar as CalendarIcon, Award, Settings, LogOut, Package, Heart, CreditCard, MapPin, Mail, Phone, Clock, AlertCircle, X } from 'lucide-react';
 import Button from '../components/Button';
+import { useBooking } from '../context/BookingContext';
 
 const AccountPage = () => {
   const navigate = useNavigate();
@@ -9,6 +10,7 @@ const AccountPage = () => {
   const [user, setUser] = useState(null);
   const [orders, setOrders] = useState([]);
   const [purchasedPrograms, setPurchasedPrograms] = useState([]);
+  const { getUpcomingBookings, getPastBookings, cancelBooking } = useBooking();
 
   useEffect(() => {
     // Check if user is logged in
@@ -82,6 +84,7 @@ const AccountPage = () => {
 
   const tabs = [
     { id: 'overview', label: 'Overview', icon: User },
+    { id: 'bookings', label: 'My Bookings', icon: CalendarIcon },
     { id: 'orders', label: 'Order History', icon: ShoppingBag },
     { id: 'programs', label: 'My Programs', icon: Award },
     { id: 'profile', label: 'Profile Settings', icon: Settings },
@@ -109,7 +112,7 @@ const AccountPage = () => {
               <p className="text-gray-600 dark:text-gray-300 mb-4">{user.email}</p>
               <div className="flex flex-wrap justify-center md:justify-start gap-4 text-sm">
                 <div className="flex items-center space-x-1 text-gray-500 dark:text-gray-400">
-                  <Calendar className="w-4 h-4" />
+                  <CalendarIcon className="w-4 h-4" />
                   <span>Member since {user.memberSince}</span>
                 </div>
                 <div className="flex items-center space-x-1 text-gray-500 dark:text-gray-400">
@@ -156,7 +159,7 @@ const AccountPage = () => {
             {activeTab === 'overview' && (
               <div className="space-y-8">
                 {/* Quick Stats */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                   <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-6">
                     <div className="flex items-center space-x-3 mb-2">
                       <Package className="w-8 h-8 text-blue-600 dark:text-blue-400" />
@@ -199,6 +202,21 @@ const AccountPage = () => {
                     </p>
                     <p className="text-sm text-purple-700 dark:text-purple-300 mt-1">
                       Earn rewards
+                    </p>
+                  </div>
+
+                  <div className="bg-orange-50 dark:bg-orange-900/20 rounded-lg p-6">
+                    <div className="flex items-center space-x-3 mb-2">
+                      <CalendarIcon className="w-8 h-8 text-orange-600 dark:text-orange-400" />
+                      <h3 className="text-lg font-semibold text-orange-900 dark:text-orange-100">
+                        Upcoming Bookings
+                      </h3>
+                    </div>
+                    <p className="text-3xl font-bold text-orange-900 dark:text-orange-100">
+                      {getUpcomingBookings().length}
+                    </p>
+                    <p className="text-sm text-orange-700 dark:text-orange-300 mt-1">
+                      Scheduled sessions
                     </p>
                   </div>
                 </div>
@@ -265,6 +283,13 @@ const AccountPage = () => {
                       <span className="text-gray-500 dark:text-gray-400">2 days ago</span>
                     </div>
                     <div className="flex items-center space-x-3 text-sm">
+                      <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      <span className="text-gray-600 dark:text-gray-300">
+                        Booked session with Sarah Johnson
+                      </span>
+                      <span className="text-gray-500 dark:text-gray-400">3 days ago</span>
+                    </div>
+                    <div className="flex items-center space-x-3 text-sm">
                       <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
                       <span className="text-gray-600 dark:text-gray-300">
                         Earned 50 fitness points
@@ -272,6 +297,142 @@ const AccountPage = () => {
                       <span className="text-gray-500 dark:text-gray-400">3 days ago</span>
                     </div>
                   </div>
+                </div>
+              </div>
+            )}
+
+            {/* Bookings Tab */}
+            {activeTab === 'bookings' && (
+              <div className="space-y-6">
+                <div className="flex justify-between items-center">
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                    My Bookings
+                  </h3>
+                  <Button href="/booking" variant="primary" size="sm">
+                    Book New Session
+                  </Button>
+                </div>
+
+                {/* Upcoming Bookings */}
+                <div>
+                  <h4 className="font-medium text-gray-900 dark:text-white mb-4">
+                    Upcoming Sessions
+                  </h4>
+                  {getUpcomingBookings().length > 0 ? (
+                    <div className="space-y-4">
+                      {getUpcomingBookings().map((booking) => (
+                        <div key={booking.id} className="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
+                          <div className="flex justify-between items-start mb-4">
+                            <div className="flex items-start space-x-4">
+                              <img
+                                src={booking.trainer.image}
+                                alt={booking.trainer.name}
+                                className="w-12 h-12 rounded-full object-cover"
+                              />
+                              <div>
+                                <h4 className="font-semibold text-gray-900 dark:text-white">
+                                  {booking.service.name}
+                                </h4>
+                                <p className="text-sm text-gray-600 dark:text-gray-300">
+                                  with {booking.trainer.name}
+                                </p>
+                                <div className="flex items-center space-x-4 mt-2 text-sm text-gray-500 dark:text-gray-400">
+                                  <div className="flex items-center space-x-1">
+                                    <CalendarIcon className="w-4 h-4" />
+                                    <span>{new Date(booking.date).toLocaleDateString()}</span>
+                                  </div>
+                                  <div className="flex items-center space-x-1">
+                                    <Clock className="w-4 h-4" />
+                                    <span>{booking.timeSlot.display}</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="text-right">
+                              <span className={`inline-block px-3 py-1 rounded-full text-sm font-medium mb-2 ${
+                                booking.status === 'confirmed'
+                                  ? 'bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400'
+                                  : 'bg-yellow-100 dark:bg-yellow-900 text-yellow-600 dark:text-yellow-400'
+                              }`}>
+                                {booking.status}
+                              </span>
+                              <p className="text-lg font-semibold text-gray-900 dark:text-white">
+                                ${booking.total.toFixed(2)}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="flex space-x-4">
+                            <Button variant="outline" size="sm">
+                              Reschedule
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => cancelBooking(booking.id)}
+                              className="text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300"
+                            >
+                              Cancel
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="text-center py-12">
+                      <CalendarIcon className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                        No upcoming bookings
+                      </h3>
+                      <p className="text-gray-600 dark:text-gray-300 mb-6">
+                        Book a session to get started with your fitness journey.
+                      </p>
+                      <Button href="/booking">Book a Session</Button>
+                    </div>
+                  )}
+                </div>
+
+                {/* Past Bookings */}
+                <div>
+                  <h4 className="font-medium text-gray-900 dark:text-white mb-4">
+                    Past Sessions
+                  </h4>
+                  {getPastBookings().length > 0 ? (
+                    <div className="space-y-4">
+                      {getPastBookings().slice(0, 3).map((booking) => (
+                        <div key={booking.id} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4 opacity-75">
+                          <div className="flex justify-between items-center">
+                            <div>
+                              <h4 className="font-medium text-gray-900 dark:text-white">
+                                {booking.service.name}
+                              </h4>
+                              <p className="text-sm text-gray-600 dark:text-gray-300">
+                                {booking.trainer.name} • {new Date(booking.date).toLocaleDateString()}
+                              </p>
+                            </div>
+                            <div className="text-right">
+                              <span className={`inline-block px-2 py-1 rounded-full text-xs font-medium ${
+                                booking.status === 'cancelled'
+                                  ? 'bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-400'
+                                  : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                              }`}>
+                                {booking.status}
+                              </span>
+                              <p className="text-sm font-medium text-gray-900 dark:text-white mt-1">
+                                ${booking.total.toFixed(2)}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="text-center py-8">
+                      <p className="text-gray-500 dark:text-gray-400">
+                        No past sessions yet
+                      </p>
+                    </div>
+                  )}
                 </div>
               </div>
             )}

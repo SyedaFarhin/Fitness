@@ -1,4 +1,39 @@
 // Mock data for fitness programs and products
+export const services = [
+  {
+    id: 'personal-training',
+    name: 'Personal Training',
+    description: 'One-on-one training sessions tailored to your fitness goals',
+    priceMultiplier: 1,
+    duration: '60 minutes',
+    features: ['Custom workout plan', 'Nutrition guidance', 'Progress tracking', 'Flexible scheduling']
+  },
+  {
+    id: 'group-classes',
+    name: 'Group Classes',
+    description: 'Energetic group fitness classes with motivating instructors',
+    priceMultiplier: 0.6,
+    duration: '60 minutes',
+    features: ['Group motivation', 'Varied workouts', 'Social environment', 'Cost-effective']
+  },
+  {
+    id: 'nutrition-consultation',
+    name: 'Nutrition Consultation',
+    description: 'Expert nutrition advice and meal planning for optimal health',
+    priceMultiplier: 1.2,
+    duration: '45 minutes',
+    features: ['Personalized meal plans', 'Dietary analysis', 'Supplement guidance', 'Follow-up support']
+  },
+  {
+    id: 'physical-therapy',
+    name: 'Physical Therapy',
+    description: 'Rehabilitation and injury prevention with certified therapists',
+    priceMultiplier: 1.5,
+    duration: '60 minutes',
+    features: ['Injury rehabilitation', 'Pain management', 'Prevention strategies', 'Recovery plans']
+  }
+];
+
 export const programs = [
   {
     id: 'strength-basics',
@@ -225,30 +260,84 @@ export const trainers = [
     id: 1,
     name: 'Alex Thompson',
     title: 'Strength & Conditioning Coach',
-    avatar: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=200',
-    specialties: ['Strength Training', 'Powerlifting', 'Athletic Performance'],
+    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=200',
+    specialties: ['Personal Training', 'Strength Training', 'Powerlifting', 'Athletic Performance'],
     experience: '10+ years',
     certification: 'NSCA-CSCS',
-    bio: 'Former Division 1 athlete turned elite coach, specializing in strength development and athletic performance.'
+    bio: 'Former Division 1 athlete turned elite coach, specializing in strength development and athletic performance.',
+    rating: 4.9,
+    reviews: 156,
+    location: 'Main Gym - Floor 1',
+    hourlyRate: 85
   },
   {
     id: 2,
     name: 'Jessica Martinez',
     title: 'Yoga & Mindfulness Instructor',
-    avatar: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=200',
-    specialties: ['Vinyasa Yoga', 'Meditation', 'Stress Management'],
+    image: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=200',
+    specialties: ['Group Classes', 'Vinyasa Yoga', 'Meditation', 'Stress Management'],
     experience: '8+ years',
     certification: 'RYT-500',
-    bio: 'Certified yoga instructor passionate about helping others find balance through movement and mindfulness.'
+    bio: 'Certified yoga instructor passionate about helping others find balance through movement and mindfulness.',
+    rating: 4.8,
+    reviews: 203,
+    location: 'Studio A - Floor 2',
+    hourlyRate: 75
   },
   {
     id: 3,
     name: 'David Kim',
     title: 'HIIT & Cardio Specialist',
-    avatar: 'https://images.unsplash.com/photo-1603287681836-b6515dadeb57?w=200',
-    specialties: ['HIIT', 'Cardio Conditioning', 'Weight Loss'],
+    image: 'https://images.unsplash.com/photo-1603287681836-b6515dadeb57?w=200',
+    specialties: ['Group Classes', 'HIIT', 'Cardio Conditioning', 'Weight Loss'],
     experience: '12+ years',
     certification: 'ACE-CPT',
-    bio: 'High-energy fitness expert focused on helping clients achieve their weight loss and cardiovascular goals.'
+    bio: 'High-energy fitness expert focused on helping clients achieve their weight loss and cardiovascular goals.',
+    rating: 4.7,
+    reviews: 189,
+    location: 'Main Gym - Floor 1',
+    hourlyRate: 80
+  },
+  {
+    id: 4,
+    name: 'Sarah Johnson',
+    title: 'Nutrition & Wellness Coach',
+    image: 'https://images.unsplash.com/photo-1494790108755-2616b332c7cd?w=200',
+    specialties: ['Nutrition', 'Nutrition Consultation', 'Weight Management', 'Meal Planning'],
+    experience: '6+ years',
+    certification: 'CNC',
+    bio: 'Registered nutritionist helping clients achieve their health goals through personalized nutrition plans.',
+    rating: 4.9,
+    reviews: 145,
+    location: 'Consultation Room - Floor 2',
+    hourlyRate: 90
+  },
+  {
+    id: 5,
+    name: 'Michael Chen',
+    title: 'Physical Therapy Specialist',
+    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200',
+    specialties: ['Physical Therapy', 'Injury Rehabilitation', 'Pain Management', 'Recovery'],
+    experience: '15+ years',
+    certification: 'DPT',
+    bio: 'Doctor of Physical Therapy specializing in sports injuries and rehabilitation.',
+    rating: 4.8,
+    reviews: 178,
+    location: 'Therapy Center - Floor 3',
+    hourlyRate: 120
+  },
+  {
+    id: 6,
+    name: 'Emily Rodriguez',
+    title: 'Pilates & Core Specialist',
+    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200',
+    specialties: ['Group Classes', 'Pilates', 'Core Training', 'Flexibility'],
+    experience: '7+ years',
+    certification: 'PMA-CPT',
+    bio: 'Pilates expert focused on building core strength and improving flexibility.',
+    rating: 4.6,
+    reviews: 134,
+    location: 'Studio B - Floor 2',
+    hourlyRate: 70
   }
 ];
